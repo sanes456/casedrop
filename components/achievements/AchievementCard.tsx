@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Achievement } from '@/types';
+import { useLocale } from '@/context/LocaleContext';
 
 interface AchievementCardProps {
   achievement: Achievement;
@@ -9,6 +10,8 @@ interface AchievementCardProps {
 }
 
 export default function AchievementCard({ achievement, unlocked }: AchievementCardProps) {
+  const { t } = useLocale();
+
   return (
     <div
       className={`rounded-xl border p-4 flex items-center gap-4 transition-all ${
@@ -22,13 +25,13 @@ export default function AchievementCard({ achievement, unlocked }: AchievementCa
       </div>
       <div className="flex-1">
         <h3 className={`font-bold ${unlocked ? 'text-white' : 'text-gray-500'}`}>
-          {achievement.name}
+          {t(`achieve.${achievement.id}`)}
         </h3>
         <p className={`text-sm ${unlocked ? 'text-gray-400' : 'text-gray-600'}`}>
-          {achievement.description}
+          {t(`achieveDesc.${achievement.id}`)}
         </p>
         <div className={`text-xs font-bold mt-1 ${unlocked ? 'text-yellow-400' : 'text-gray-600'}`}>
-          Reward: {achievement.reward} Gold
+          {t('achievements.reward', { gold: achievement.reward })}
         </div>
       </div>
       <div>

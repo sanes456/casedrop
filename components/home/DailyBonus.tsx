@@ -2,12 +2,14 @@
 
 import React, { useState, useCallback } from 'react';
 import { useGame } from '@/context/GameContext';
+import { useLocale } from '@/context/LocaleContext';
 import Button from '@/components/ui/Button';
 import StreakCounter from './StreakCounter';
 import { formatGold } from '@/lib/utils';
 
 export default function DailyBonus() {
   const { userData, dispatch, canClaimBonus, checkAndUnlockAchievements } = useGame();
+  const { t } = useLocale();
   const [claimed, setClaimed] = useState(false);
 
   const handleClaim = useCallback(() => {
@@ -26,13 +28,13 @@ export default function DailyBonus() {
       <div className="flex flex-col sm:flex-row items-center gap-4">
         <div className="text-3xl">🎁</div>
         <div className="flex-1 text-center sm:text-left">
-          <h3 className="text-lg font-bold text-white">Daily Bonus</h3>
+          <h3 className="text-lg font-bold text-white">{t('home.dailyBonus')}</h3>
           <p className="text-sm text-gray-400">
             {canClaimBonus && !claimed
-              ? `Claim your daily reward! Next bonus: ${formatGold(nextReward)} Gold`
+              ? `${t('home.dailyBonusDesc')} ${t('home.dailyBonusNext', { gold: formatGold(nextReward) })}`
               : claimed
-                ? `Bonus claimed! Come back tomorrow.`
-                : 'Come back tomorrow for your next bonus!'
+                ? t('home.dailyBonusClaimed')
+                : t('home.dailyBonusWait')
             }
           </p>
           <div className="mt-2">
@@ -44,7 +46,7 @@ export default function DailyBonus() {
           disabled={!canClaimBonus || claimed}
           glowColor="rgba(251,191,36,0.5)"
         >
-          {claimed ? 'Claimed!' : canClaimBonus ? 'Claim' : 'Claimed'}
+          {claimed ? t('home.claimed') : canClaimBonus ? t('home.claim') : t('home.claimed')}
         </Button>
       </div>
     </div>

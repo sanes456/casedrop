@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import { useLocale } from '@/context/LocaleContext';
 import { items } from '@/data/items';
 import { RARITY_STYLES } from '@/components/ui/RarityColors';
 import { rarityColor, rarityName } from '@/lib/utils';
@@ -11,7 +12,9 @@ interface CollectionGridProps {
 }
 
 export default function CollectionGrid({ collectedIds }: CollectionGridProps) {
+  const { t } = useLocale();
   const [filterRarity, setFilterRarity] = useState<number | null>(null);
+  const rarityLabels = [t('rarity.common'), t('rarity.uncommon'), t('rarity.rare'), t('rarity.epic'), t('rarity.legendary'), t('rarity.mythic')];
 
   const displayed = useMemo(() => {
     let result = items;
@@ -30,7 +33,7 @@ export default function CollectionGrid({ collectedIds }: CollectionGridProps) {
             filterRarity === null ? 'bg-white/10 text-white' : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
           }`}
         >
-          All
+          {t('collection.all')}
         </button>
         {RARITY_STYLES.map((style, i) => (
           <button
@@ -43,7 +46,7 @@ export default function CollectionGrid({ collectedIds }: CollectionGridProps) {
               border: `1px solid ${filterRarity === i ? style.color : 'transparent'}`,
             }}
           >
-            {style.name}
+            {rarityLabels[i]}
           </button>
         ))}
       </div>
@@ -77,7 +80,7 @@ export default function CollectionGrid({ collectedIds }: CollectionGridProps) {
               </span>
               <span className={`text-[10px] font-bold ${collected ? '' : 'text-gray-700'}`}
                 style={{ color: collected ? rarityColor(item.rarity) : undefined }}>
-                {collected ? rarityName(item.rarity) : '???'}
+                {collected ? rarityLabels[item.rarity] : '???'}
               </span>
             </div>
           );

@@ -2,7 +2,8 @@
 
 import React from 'react';
 import { Item } from '@/types';
-import { rarityColor, rarityName } from '@/lib/utils';
+import { useLocale } from '@/context/LocaleContext';
+import { rarityColor } from '@/lib/utils';
 import WeaponIcon from '@/components/ui/WeaponIcon';
 
 interface InventoryItemProps {
@@ -10,6 +11,9 @@ interface InventoryItemProps {
 }
 
 export default function InventoryItem({ item }: InventoryItemProps) {
+  const { t } = useLocale();
+  const rarityLabels = [t('rarity.common'), t('rarity.uncommon'), t('rarity.rare'), t('rarity.epic'), t('rarity.legendary'), t('rarity.mythic')];
+
   return (
     <div
       className="bg-gray-900 rounded-xl border p-3 flex flex-col items-center gap-2 transition-all duration-200 hover:scale-105 hover:z-10"
@@ -23,7 +27,7 @@ export default function InventoryItem({ item }: InventoryItemProps) {
         {item.name}
       </span>
       <span className="text-[10px] font-bold" style={{ color: rarityColor(item.rarity) }}>
-        {rarityName(item.rarity)}
+        {rarityLabels[item.rarity]}
       </span>
     </div>
   );

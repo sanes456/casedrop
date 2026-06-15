@@ -3,17 +3,19 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-
-const links = [
-  { href: '/', label: 'Home', icon: '🏠' },
-  { href: '/cases', label: 'Cases', icon: '📦' },
-  { href: '/inventory', label: 'Items', icon: '🎒' },
-  { href: '/wheel', label: 'Wheel', icon: '🎡' },
-  { href: '/achievements', label: 'Awards', icon: '🏆' },
-];
+import { useLocale } from '@/context/LocaleContext';
 
 export default function MobileNav() {
   const pathname = usePathname();
+  const { t } = useLocale();
+
+  const links = [
+    { href: '/', label: t('nav.home'), icon: '🏠' },
+    { href: '/cases', label: t('nav.cases'), icon: '📦' },
+    { href: '/inventory', label: t('nav.inventory'), icon: '🎒' },
+    { href: '/wheel', label: t('nav.wheel'), icon: '🎡' },
+    { href: '/achievements', label: t('nav.achievements'), icon: '🏆' },
+  ];
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 bg-gray-950/95 backdrop-blur-md border-t border-gray-800 md:hidden">

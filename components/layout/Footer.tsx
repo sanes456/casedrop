@@ -3,8 +3,11 @@
 import React from 'react';
 import Link from 'next/link';
 import Banner from '@/components/ui/Banner';
+import { useLocale } from '@/context/LocaleContext';
 
 export default function Footer() {
+  const { t } = useLocale();
+
   return (
     <footer className="bg-gray-950 border-t border-gray-800 mt-auto">
       <div className="max-w-7xl mx-auto px-4 py-6">
@@ -22,14 +25,14 @@ export default function Footer() {
           </div>
 
           <nav className="flex items-center gap-4">
-            <Link href="/cases" className="hover:text-gray-300 transition-colors">Cases</Link>
-            <Link href="/inventory" className="hover:text-gray-300 transition-colors">Inventory</Link>
-            <Link href="/achievements" className="hover:text-gray-300 transition-colors">Achievements</Link>
-            <Link href="/stats" className="hover:text-gray-300 transition-colors">Stats</Link>
+            <Link href="/cases" className="hover:text-gray-300 transition-colors">{t('nav.cases')}</Link>
+            <Link href="/inventory" className="hover:text-gray-300 transition-colors">{t('nav.inventory')}</Link>
+            <Link href="/achievements" className="hover:text-gray-300 transition-colors">{t('nav.achievements')}</Link>
+            <Link href="/stats" className="hover:text-gray-300 transition-colors">{t('nav.stats')}</Link>
           </nav>
 
           <div className="text-xs text-gray-600">
-            This is a free simulator. No real money gambling involved.
+            {t('footer.disclaimer')}
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import React, { useMemo } from 'react';
 import { useGame } from '@/context/GameContext';
+import { useLocale } from '@/context/LocaleContext';
 import { formatGold, rarityColor } from '@/lib/utils';
 import { generateInventoryValue } from '@/lib/gameLogic';
 
@@ -16,8 +17,8 @@ interface LeaderboardEntry {
 
 export default function LeaderboardTable() {
   const { userData } = useGame();
+  const { t } = useLocale();
 
-  // Generate "fake" leaderboard entries around the user's stats
   const entries = useMemo((): LeaderboardEntry[] => {
     const userEntry: LeaderboardEntry = {
       name: 'You',
@@ -59,12 +60,12 @@ export default function LeaderboardTable() {
         <thead>
           <tr className="border-b border-gray-800">
             <th className="text-left py-3 px-2 text-gray-500 font-medium">#</th>
-            <th className="text-left py-3 px-2 text-gray-500 font-medium">Player</th>
-            <th className="text-right py-3 px-2 text-gray-500 font-medium">Cases</th>
-            <th className="text-right py-3 px-2 text-gray-500 font-medium hidden sm:table-cell">Value</th>
-            <th className="text-right py-3 px-2 text-gray-500 font-medium hidden md:table-cell">Mythics</th>
-            <th className="text-right py-3 px-2 text-gray-500 font-medium hidden md:table-cell">Legendaries</th>
-            <th className="text-right py-3 px-2 text-gray-500 font-medium hidden lg:table-cell">Achievements</th>
+            <th className="text-left py-3 px-2 text-gray-500 font-medium">{t('leaderboard.player')}</th>
+            <th className="text-right py-3 px-2 text-gray-500 font-medium">{t('leaderboard.cases')}</th>
+            <th className="text-right py-3 px-2 text-gray-500 font-medium hidden sm:table-cell">{t('leaderboard.value')}</th>
+            <th className="text-right py-3 px-2 text-gray-500 font-medium hidden md:table-cell">{t('leaderboard.mythics')}</th>
+            <th className="text-right py-3 px-2 text-gray-500 font-medium hidden md:table-cell">{t('leaderboard.legendaries')}</th>
+            <th className="text-right py-3 px-2 text-gray-500 font-medium hidden lg:table-cell">{t('leaderboard.achievements')}</th>
           </tr>
         </thead>
         <tbody>
@@ -82,7 +83,7 @@ export default function LeaderboardTable() {
                 </td>
                 <td className={`py-3 px-2 font-medium ${isUser ? 'text-yellow-300' : 'text-white'}`}>
                   {entry.name}
-                  {isUser && <span className="ml-2 text-[10px] text-yellow-500">(you)</span>}
+                  {isUser && <span className="ml-2 text-[10px] text-yellow-500">{t('leaderboard.you')}</span>}
                 </td>
                 <td className="py-3 px-2 text-right text-gray-300">
                   {entry.casesOpened.toLocaleString()}

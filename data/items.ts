@@ -2,11 +2,16 @@ import { Item } from '@/types';
 
 const WEAPONS: Record<string, string[]> = {
   knife: ['Karambit', 'Butterfly', 'Flip', 'Stiletto', 'Huntsman', 'Bowie', 'M9 Bayonet', 'Falchion', 'Shadow Daggers', 'Gut'],
-  pistol: ['Desert Eagle', 'Dual Berettas', 'Five-SeveN', 'Glock-18', 'P2000', 'P250', 'R8 Revolver', 'Tec-9', 'USP-S', 'CZ75'],
+  pistol: ['Desert Eagle', 'Dual Berettas', 'Five-SeveN', 'Glock-18', 'P2000', 'P250', 'Tec-9', 'USP-S', 'CZ75'],
+  revolver: ['R8 Revolver', 'Cobra', 'Judge', 'Super Shorty', 'Marshal'],
   smg: ['MAC-10', 'MP5-SD', 'MP7', 'MP9', 'P90', 'PP-Bizon', 'UMP-45'],
   shotgun: ['MAG-7', 'Nova', 'Sawed-Off', 'XM1014'],
   rifle: ['AK-47', 'AUG', 'FAMAS', 'Galil AR', 'M4A1-S', 'M4A4', 'SG 553'],
   sniper: ['AWP', 'G3SG1', 'SCAR-20', 'SSG 08'],
+  heavy: ['M249', 'Negev', 'MG5', 'M60', 'PKM'],
+  melee: ['Axe', 'Hammer', 'Brass Knuckles', 'Katana', 'Bat'],
+  grenade: ['Flashbang', 'Frag Grenade', 'Molotov', 'Smoke', 'Decoy'],
+  special: ['Taser', 'Crossbow', 'Flare Gun', 'Bizon Custom', 'Saw'],
 };
 
 const PREFIXES = [
@@ -15,7 +20,7 @@ const PREFIXES = [
   'Emerald', 'Obsidian', 'Ruby', 'Sapphire', 'Tiger', 'Zebra',
   'Carbon', 'Marble', 'Scorched', 'Fade', 'Damascus', 'Amber', 'Aqua',
   'Blood', 'Bone', 'Brass', 'Bronze', 'Cherry', 'Chrome', 'Copper',
-  'Coral', 'Crimson', 'Cyan', 'Dark', 'Deep', 'Desert', 'Electric',
+  'Coral', 'Cyan', 'Dark', 'Deep', 'Desert', 'Electric',
   'Frozen', 'Ghost', 'Gold', 'Granite', 'Gunmetal', 'Ice', 'Indigo',
   'Ivory', 'Jade', 'Jungle', 'Lava', 'Lime', 'Magma', 'Mint',
   'Misty', 'Moon', 'Moss', 'Mystic', 'Night', 'Ocean', 'Olive',
@@ -50,25 +55,30 @@ function generateCaseItems(caseIndex: number, hasMythic: boolean): { items: Item
   const caseId = `case-${caseIndex}`;
 
   const distribution: { rarity: number; count: number }[] = [
-    { rarity: 0, count: 12 },
-    { rarity: 1, count: 6 },
-    { rarity: 2, count: 4 },
+    { rarity: 0, count: 15 },
+    { rarity: 1, count: 7 },
+    { rarity: 2, count: 5 },
     { rarity: 3, count: 2 },
     { rarity: 4, count: 1 },
   ];
 
   if (hasMythic) {
-    distribution[0].count = 11;
+    distribution[0].count = 14;
     distribution.push({ rarity: 5, count: 1 });
   }
 
   const weaponEntries: { type: string; count: number }[] = [
     { type: 'knife', count: 2 },
-    { type: 'pistol', count: 5 },
-    { type: 'smg', count: 4 },
-    { type: 'shotgun', count: 3 },
-    { type: 'rifle', count: 7 },
-    { type: 'sniper', count: 4 },
+    { type: 'pistol', count: 3 },
+    { type: 'revolver', count: 2 },
+    { type: 'smg', count: 3 },
+    { type: 'shotgun', count: 2 },
+    { type: 'rifle', count: 5 },
+    { type: 'sniper', count: 3 },
+    { type: 'heavy', count: 3 },
+    { type: 'melee', count: 2 },
+    { type: 'grenade', count: 2 },
+    { type: 'special', count: 3 },
   ];
 
   let weaponIdx = 0;
@@ -96,11 +106,12 @@ function generateCaseItems(caseIndex: number, hasMythic: boolean): { items: Item
         itemName = `${p} ${n} ${weaponName}`;
       }
 
-      // Ensure uniqueness
-      while (items.some(it => it.name === itemName)) {
+      let attempts = 0;
+      while (items.some(it => it.name === itemName) && attempts < 50) {
         const p = PREFIXES[Math.floor(Math.random() * PREFIXES.length)];
         const pat = PATTERNS[Math.floor(Math.random() * PATTERNS.length)];
         itemName = `${weaponName} | ${p} ${pat}`;
+        attempts++;
       }
 
       const id = `item-${itemIdCounter++}`;
@@ -116,7 +127,6 @@ function generateCaseItems(caseIndex: number, hasMythic: boolean): { items: Item
     }
   }
 
-  // Shuffle items to distribute rarity
   for (let i = items.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [items[i], items[j]] = [items[j], items[i]];

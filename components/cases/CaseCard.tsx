@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Case } from '@/types';
+import { useLocale } from '@/context/LocaleContext';
 import { formatGold } from '@/lib/utils';
 
 interface CaseCardProps {
@@ -10,6 +11,8 @@ interface CaseCardProps {
 }
 
 export default function CaseCard({ caseData }: CaseCardProps) {
+  const { t } = useLocale();
+
   return (
     <Link
       href={`/cases/${caseData.id}`}
@@ -32,7 +35,7 @@ export default function CaseCard({ caseData }: CaseCardProps) {
 
       <div className="p-4">
         <h3 className="font-bold text-white text-sm mb-2 group-hover:text-yellow-400 transition-colors">
-          {caseData.name}
+          {t(`caseNames.${caseData.id}`)}
         </h3>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1 text-yellow-400 text-sm font-bold">
@@ -41,7 +44,7 @@ export default function CaseCard({ caseData }: CaseCardProps) {
             </svg>
             {formatGold(caseData.price)}
           </div>
-          <span className="text-xs text-gray-500">{caseData.items.length} items</span>
+          <span className="text-xs text-gray-500">{caseData.items.length} {t('cases.itemsCount')}</span>
         </div>
       </div>
     </Link>

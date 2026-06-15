@@ -1,18 +1,19 @@
 'use client';
 
 import React from 'react';
+import { useLocale } from '@/context/LocaleContext';
 
 interface StreakCounterProps {
   streak: number;
 }
 
 export default function StreakCounter({ streak }: StreakCounterProps) {
+  const { t } = useLocale();
   const dots = 7;
-  const fireEmoji = streak >= 7 ? '🔥' : streak >= 3 ? '✨' : '⭐';
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-lg">{fireEmoji}</span>
+      <span className="text-lg">{streak >= 7 ? '🔥' : streak >= 3 ? '✨' : '⭐'}</span>
       <div className="flex gap-1">
         {Array.from({ length: dots }).map((_, i) => (
           <div
@@ -26,7 +27,7 @@ export default function StreakCounter({ streak }: StreakCounterProps) {
         ))}
       </div>
       <span className="text-sm text-gray-400 font-medium ml-1">
-        {streak} day{streak !== 1 ? 's' : ''}
+        {streak} {streak === 1 ? t('home.day') : t('home.days')}
       </span>
     </div>
   );

@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { WheelSegment } from '@/types';
 import { useGame } from '@/context/GameContext';
+import { useLocale } from '@/context/LocaleContext';
 import Button from '@/components/ui/Button';
 import { formatGold } from '@/lib/utils';
 import { WHEEL_SPIN_COST } from '@/lib/constants';
@@ -24,6 +25,7 @@ const ARC = (2 * Math.PI) / SEGMENT_COUNT;
 export default function WheelOfFortune() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { userData, dispatch, checkAndUnlockAchievements } = useGame();
+  const { t } = useLocale();
   const [spinning, setSpinning] = useState(false);
   const [result, setResult] = useState<{ label: string; reward: number } | null>(null);
   const rotationRef = useRef(0);
@@ -195,10 +197,10 @@ export default function WheelOfFortune() {
       </div>
 
       <div className="flex-1 text-center md:text-left space-y-4">
-        <h2 className="text-2xl font-bold text-white">Wheel of Fortune</h2>
+        <h2 className="text-2xl font-bold text-white">{t('wheel.title')}</h2>
         <p className="text-gray-400 text-sm">
-          Spin the wheel daily for a chance to win Gold!{'\n'}
-          First spin is free each day. Additional spins cost {WHEEL_SPIN_COST} Gold.
+          {t('wheel.description')}{'\n'}
+          {t('wheel.firstFree')} {t('wheel.spinCost', { cost: WHEEL_SPIN_COST })}
         </p>
 
         <div className="space-y-2">
@@ -217,7 +219,7 @@ export default function WheelOfFortune() {
             disabled={!canSpin}
             glowColor="rgba(255,215,0,0.5)"
           >
-            {spinning ? 'Spinning...' : wheelUsedToday ? 'Already Spun Today' : freeSpin ? 'Free Spin!' : `Spin (${WHEEL_SPIN_COST} Gold)`}
+            {spinning ? t('wheel.spinning') : wheelUsedToday ? t('wheel.alreadySpun') : freeSpin ? t('wheel.freeSpin') : t('wheel.spin')}
           </Button>
 
           {!wheelUsedToday && (
@@ -230,8 +232,8 @@ export default function WheelOfFortune() {
 
         {result && (
           <div className="bg-green-500/10 border border-green-500/30 rounded-xl p-4 text-center">
-            <p className="text-green-400 font-bold text-lg">You won {result.label}!</p>
-            <p className="text-green-300 text-sm">{formatGold(result.reward)} Gold added to your balance</p>
+            <p className="text-green-400 font-bold text-lg">{t('wheel.won', { label: result.label })}</p>
+            <p className="text-green-300 text-sm">{t('wheel.wonAmount', { gold: formatGold(result.reward) })}</p>
           </div>
         )}
       </div>

@@ -2,12 +2,14 @@
 
 import React, { useMemo, useState } from 'react';
 import { useGame } from '@/context/GameContext';
+import { useLocale } from '@/context/LocaleContext';
 import { items } from '@/data/items';
 import { RARITY_STYLES } from '@/components/ui/RarityColors';
 import InventoryItem from './InventoryItem';
 
 export default function InventoryGrid() {
   const { userData } = useGame();
+  const { t } = useLocale();
   const [filterRarity, setFilterRarity] = useState<number | null>(null);
   const [search, setSearch] = useState('');
 
@@ -35,12 +37,14 @@ export default function InventoryGrid() {
     return result;
   }, [userData.inventory, filterRarity, search]);
 
+  const rarityLabels = [t('rarity.common'), t('rarity.uncommon'), t('rarity.rare'), t('rarity.epic'), t('rarity.legendary'), t('rarity.mythic')];
+
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row gap-3">
         <input
           type="text"
-          placeholder="Search items..."
+          placeholder={t('inventory.search')}
           value={search}
           onChange={e => setSearch(e.target.value)}
           className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-yellow-500/50"
@@ -54,7 +58,7 @@ export default function InventoryGrid() {
                 : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
             }`}
           >
-            All
+            {t('inventory.all')}
           </button>
           {RARITY_STYLES.map((style, i) => (
             <button
@@ -67,7 +71,7 @@ export default function InventoryGrid() {
                 border: `1px solid ${filterRarity === i ? style.color : 'transparent'}`,
               }}
             >
-              {style.name}
+              {rarityLabels[i]}
             </button>
           ))}
         </div>
@@ -76,8 +80,8 @@ export default function InventoryGrid() {
       {userItems.length === 0 ? (
         <div className="text-center py-16 text-gray-500">
           <div className="text-4xl mb-3">📭</div>
-          <p className="text-lg">No items found</p>
-          <p className="text-sm mt-1">Open some cases to get items!</p>
+          <p className="text-lg">{t('inventory.noItems')}</p>
+          <p className="text-sm mt-1">{t('inventory.noItemsHint')}</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
